@@ -1,0 +1,42 @@
+#include <iostream>
+#include <cstring>
+#include <vector>
+using namespace std;
+
+Struct vertex{
+  string name;
+}
+
+Struct edge{
+  vertex* from = NULL;
+  vertex* to = NULL;
+  int weight;
+}
+
+int main(){
+  vector<vertex> vertecis;
+  vector<edge> edges;
+
+  bool running=true;
+  while(running){
+    char action;
+    cout << "What would you like to do? (v to add vertex, e to add edge, x to delete vertex, d to delete edge, q for quit) ";
+    cin >> action;
+
+    if(action == 'v'){
+      cout<< "you have added a vertex!" <<endl;
+    }else if(action == 'e'){
+      cout<< "you have added an edge!" <<endl;
+    }else if(action == 'x'){
+      cout<< "you have removed a vertex!" <<endl;
+    }else if(action == 'd'){
+      cout<< "you have deleted an edge!" <<endl;
+    }else if(action == 'q'){
+      running=false;
+    }else{
+      cout<< "That is not a valic command, try again! " <<endl;
+    }
+  }
+  cout<< "you have quit!" <<endl;
+  return 0;
+}
